@@ -23,23 +23,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: 💾 تخزين مؤقت لبرنامج المتصفح (Puppeteer) لتسريع التشغيل ومنع انقطاع التحميل
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/puppeteer
-            node_modules
-          key: puppeteer-24.43.1-${{ runner.os }}
-
       - name: 📦 تثبيت مكتبات السحب وتأمين المتصفح المستقر
         run: |
-          if [ ! -d "node_modules/puppeteer" ]; then
-            for i in 1 2 3; do
-              (npm install --no-audit --no-fund puppeteer@24.43.1 || npm install --no-audit --no-fund puppeteer) && break
-              echo "⚠️ تعثر التثبيت لحظياً، إعادة المحاولة ($i/3)..."
-              sleep 5
-            done
-          fi
+          npm install --no-audit --no-fund puppeteer@24.43.1 || npm install --no-audit --no-fund puppeteer
 
       - name: 🌐 تنفيذ السحب السحابي وتحديث Cloudflare
         env:

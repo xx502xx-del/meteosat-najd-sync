@@ -25,7 +25,11 @@ jobs:
 
       - name: 📦 تثبيت مكتبات السحب وتأمين المتصفح المستقر
         run: |
-          npm install --no-audit --no-fund puppeteer@24.43.1 || npm install --no-audit --no-fund puppeteer
+          for i in 1 2 3; do
+            (npm install --no-audit --no-fund puppeteer@24.43.1 || npm install --no-audit --no-fund puppeteer) && break
+            echo "⚠️ تعثر التثبيت لحظياً، إعادة المحاولة ($i/3)..."
+            sleep 5
+          done
 
       - name: 🌐 تنفيذ السحب السحابي وتحديث Cloudflare
         env:
